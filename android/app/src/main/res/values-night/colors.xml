@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="w_surface">#F21A1A19</color>
+    <color name="w_row">#FF21211F</color>
+    <color name="w_row_on">#FF1B2C42</color>
+    <color name="w_text">#F0EFEC</color>
+    <color name="w_muted">#8D8C84</color>
+    <color name="w_line">#3A3A36</color>
+    <color name="w_accent">#3987E5</color>
+    <color name="bg">#111110</color>
+</resources>

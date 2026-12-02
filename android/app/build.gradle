@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'app.lifeos.tracker'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.lifeos.tracker'
+        minSdk 26
+        targetSdk 34
+        // every GitHub build gets a higher number, so a new APK installs over the old one
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer)
+        versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('LIFEOS_KEYSTORE') ?: 'lifeos-release.jks')
+            storePassword System.getenv('LIFEOS_KEY_PASS') ?: ''
+            keyAlias 'lifeos'
+            keyPassword System.getenv('LIFEOS_KEY_PASS') ?: ''
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
